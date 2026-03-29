@@ -1,0 +1,38 @@
+:root {
+    --delivery-primary: #10b981;
+    --delivery-primary-light: #34d399;
+    --delivery-secondary: #2563eb;
+    --delivery-dark: #064e3b;
+}
+
+body { font-family: 'Poppins', sans-serif; }
+
+.bg-gradient-delivery {
+    background: linear-gradient(135deg, var(--delivery-primary) 0%, var(--delivery-primary-light) 100%);
+}
+
+.text-delivery-primary { color: var(--delivery-primary); }
+.text-delivery-secondary { color: var(--delivery-secondary); }
+
+.btn-delivery {
+    background: var(--delivery-primary);
+    transition: all 0.3s transform;
+}
+
+.btn-delivery:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.input-glass {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid #edf2f7;
+    transition: all 0.3s;
+}
+
+.input-glass:focus {
+    border-color: var(--delivery-primary);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    outline: none;
+}

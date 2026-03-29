@@ -1,0 +1,612 @@
+/* clinical Caretaker Dashboard Styles - 100% Isolated */
+:root {
+    --bg-light: #f8f9fe;
+    --white: #ffffff;
+    --text-primary: #1b2559;
+    --text-muted: #a3aed0;
+    --primary-blue: #4361ee;
+    --blue-glow: rgba(67, 97, 238, 0.15);
+    --radius-3xl: 20px;
+    --radius-2xl: 16px; /* Slightly larger for modern feel */
+    --shadow-premium: 0 10px 40px rgba(29, 33, 41, 0.05);
+    --border-light: 1px solid #f1f5f9;
+    
+    /* Layout Constants */
+    --sb-width: 320px; /* Sidebar (280px) + Left Space (20px) + Gap (20px) */
+    --standard-padding: 40px;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Collapsed State Variable Override */
+body.sidebar-collapsed,
+body:has(.sidebar-caretaker.collapsed) {
+    --sb-width: 110px; /* Collapsed (70px) + Left Space (20px) + Gap (20px) */
+}
+
+body.caretaker-body {
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Integrated Side-by-Side Layout */
+.caretaker-body .main-content {
+    margin-left: var(--sb-width);
+    width: calc(100% - var(--sb-width));
+    padding: 0;
+    min-height: 100vh;
+    transition: var(--transition);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Mobile Layout Overrides - MUST OVERRIDE GLOBAL MARGINS */
+@media (max-width: 1024px) {
+    body.caretaker-body {
+        --sb-width: 0px;
+    }
+    .caretaker-body .main-content {
+        padding-top: 80px; /* Space for fixed mobile header */
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Clinical Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px var(--standard-padding);
+    background: var(--white);
+    border-bottom: var(--border-light);
+    margin-bottom: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.greeting-box h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.greeting-box p {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: -2px 0 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: var(--text-muted);
+}
+
+.header-right i {
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header-right i:hover {
+    color: var(--primary-blue);
+}
+
+/* Page Title Section */
+.page-title {
+    padding: 0 var(--standard-padding);
+    margin-bottom: 25px;
+}
+
+.page-title h1 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-primary);
+    opacity: 0.8;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 4-Column Card Grid (Stats Row) */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 0 var(--standard-padding);
+    margin-bottom: 30px;
+}
+
+.stat-card-clinic {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius-2xl);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-premium);
+    transition: transform 0.3s;
+}
+
+.stat-card-clinic:hover {
+    transform: translateY(-5px);
+}
+
+.stat-clinic-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.stat-card-clinic .details p {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.stat-card-clinic .details h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* Main Statistics Grid (2 Columns: 1fr 300px) */
+.clincal-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 25px;
+    padding: 0 var(--standard-padding) 30px;
+    align-items: start;
+}
+
+.main-stats-col, .sidebar-stats-col {
+    min-width: 0;
+}
+
+/* Content Cards */
+.content-card {
+    background: var(--white);
+    border-radius: var(--radius-3xl);
+    padding: 30px;
+    box-shadow: var(--shadow-premium);
+    margin-bottom: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-header h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Patient clinical Table */
+.clinic-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.clinic-table th {
+    text-align: left;
+    padding: 16px 12px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: var(--border-light);
+}
+
+.clinic-table td {
+    padding: 18px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid #f8faff;
+}
+
+/* Total Earnings Widget */
+.balance-card {
+    background: linear-gradient(135deg, var(--primary), #60a5fa);
+    padding: 30px 25px;
+    border-radius: var(--radius-3xl);
+    color: white;
+    box-shadow: 0 20px 35px rgba(67, 97, 238, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+}
+
+.balance-card::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.balance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 45px rgba(67, 97, 238, 0.35);
+}
+
+.balance-info .label {
+    font-size: 13px;
+    opacity: 0.9;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.balance-info .amount {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.balance-actions .topup-btn,
+.balance-actions .history-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.topup-btn {
+    background: white;
+    color: var(--primary);
+}
+
+.topup-btn:hover {
+    background: #f8fafc;
+    transform: scale(1.03);
+}
+
+.history-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    backdrop-filter: blur(5px);
+}
+
+.history-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Ultra-Premium Reports Sidebar List */
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.report-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: #ffffff;
+    border: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(112, 144, 176, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.report-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 6px;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.report-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 35px rgba(67, 97, 238, 0.12);
+}
+
+.report-item:hover::before {
+    background: var(--primary-blue);
+}
+
+.report-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 1;
+}
+
+.report-item .details h5 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1b2559;
+    margin-bottom: 3px;
+    letter-spacing: -0.2px;
+}
+
+.report-item .details p {
+    font-size: 12px;
+    font-weight: 600;
+    color: #8f9bba;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.report-item .details p::before {
+    content: '•';
+    color: #d4d4d8;
+}
+
+.report-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f8f9fe;
+    color: #a3aed0;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.report-item:hover .report-action {
+    background: var(--primary-blue);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+/* Responsive Breakpoints Layered Correctly */
+
+/* Large Desktop - Default (above) */
+
+/* Laptop / Small Desktop (stack grid) */
+@media (max-width: 1400px) {
+    .clincal-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar-stats-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+/* Tablet (stack cards) */
+@media (max-width: 1024px) {
+    :root {
+        --standard-padding: 30px;
+    }
+    
+    .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile (stack icons and columns) */
+@media (max-width: 768px) {
+    :root {
+        --standard-padding: 15px;
+        --sb-width: 0px; /* Sidebar goes off-canvas */
+    }
+    
+    /* Aggressive Sledgehammer for Mobile Horizontal Scroll */
+    html, body.caretaker-body {
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+        position: relative;
+    }
+    
+    .main-content {
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+        display: flex;
+        flex-direction: column;
+        padding: 15px !important;
+        overflow-x: hidden;
+    }
+    
+    /* Ensure ALL structural grids can shrink safely below their content sizes */
+    .dashboard-header, .page-title, .balance-card, .stats-row, .main-stats-col, .sidebar-stats-col, .content-card, .clincal-grid {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    .dashboard-header {
+        order: 1;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: flex-start;
+    }
+    
+    /* Hide the Overview text, just keep the hamburger */
+    .dashboard-header h1 {
+        display: none !important;
+    }
+
+    .page-title {
+        order: 2;
+        margin-bottom: 20px;
+    }
+    
+    .clincal-grid {
+        display: contents;
+    }
+    
+    .sidebar-stats-col {
+        display: contents;
+    }
+    
+    .balance-card {
+        order: 3;
+        margin: 0 0 20px 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .stats-row {
+        order: 4;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px;
+        margin: 0 0 20px 0 !important;
+        width: 100% !important;
+    }
+    
+    .main-stats-col {
+        order: 5;
+        display: flex;
+        flex-direction: column;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    /* Reports List Wrapper */
+    .sidebar-stats-col > div:nth-child(2) {
+        order: 6;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .mobile-toggle {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: #ffffff;
+        border-radius: 50%;
+        color: var(--primary) !important;
+        font-size: 22px !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        transition: 0.2s ease;
+        margin-right: auto; /* Push it to the left */
+    }
+
+    .mobile-toggle:active {
+        transform: scale(0.95);
+        background: #f8fafc;
+    }
+    
+    .header-right {
+        display: none;
+    }
+
+    .greeting-box h2 {
+        font-size: 1.15rem;
+    }
+    
+    .stat-card-clinic {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    /* Stack flex elements to prevent overflow */
+    .content-card > div[style*="display: flex"] {
+        flex-direction: column;
+        width: 100%;
+        box-sizing: border-box;
+        gap: 15px !important; /* Overrides the 30px gap */
+    }
+
+    /* Reduce height of the main chart on mobile */
+    .content-card > div[style*="display: flex"] > div[style*="height: 250px"] {
+        height: 130px !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Force the main stats blue box to 100% width on mobile */
+    .content-card > div[style*="display: flex"] > div[style*="width: 200px"] {
+        width: 100% !important;
+        margin-top: 0;
+        padding: 15px !important;
+        box-sizing: border-box;
+    }
+
+    /* Shrink the text and mini-chart inside the blue box */
+    .content-card > div[style*="display: flex"] > div[style*="width: 200px"] h2 {
+        font-size: 28px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .content-card > div[style*="display: flex"] > div[style*="width: 200px"] div[style*="height: 60px"] {
+        height: 40px !important;
+    }
+
+    
+    /* Table overflow wrapper safely constrained */
+    .content-card > div[style*="overflow-x: auto"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .clinic-table {
+        min-width: 500px; /* Allow the inner table to scroll natively */
+    }
+}
+
